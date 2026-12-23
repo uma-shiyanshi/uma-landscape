@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir -p out
           $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android28-clang++ \
-            -shared -O2 -std=c++17 -fvisibility=hidden \
+            -shared -O2 -std=c++17 -fPIC -fvisibility=hidden \
             plugin/hachimi_landscape.cpp \
             -o out/libhachimi_landscape.so \
             -llog -ldl
@@ -29,10 +29,10 @@ jobs:
       - name: Build plugin (armeabi-v7a)
         run: |
           $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi28-clang++ \
-            -shared -O2 -std=c++17 -fvisibility=hidden \
+            -shared -O2 -std=c++17 -fPIC -fvisibility=hidden \
             plugin/hachimi_landscape.cpp \
             -o out/armeabi-v7a_libhachimi_landscape.so \
-            -llog -ldl || echo "v7a optional"
+            -llog -ldl
 
       - name: Package
         run: |
